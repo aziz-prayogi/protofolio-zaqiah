@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaqiahtunnisa Azzahra | Portofolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-left">
+            <p class="hero-name">Zaqiahtunnisa Azzahra</p>
+            <h1 class="hero-title">PORTOFOLIO</h1>
+            
+        </div>
+        <div class="hero-right">
+            <span class="hero-number">01</span>
+            <img src="source/Pribadi_Profesional.jpeg" alt="Zaqiahtunnisa Azzahra" class="hero-portrait">
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-number">02</div>
+        <div class="about-left">
+            <h2 class="about-title">About me</h2>
+            <div class="about-content">
+                <p class="about-paragraph">Saya merupakan siswi SMK Wikrama Bogor jurusan Manajemen Perkantoran dan Layanan Bisnis yang memiliki minat berkarier di bidang Administrasi, Receptionist, dan Event Organizer. Memiliki kemampuan dalam pengelolaan dokumen, pengolahan data, komunikasi, serta pelayanan yang baik. </p>
+                <p class="about-paragraph">Terbiasa bekerja secara terstruktur, teliti, dan bertanggung jawab dalam menyelesaikan tugas. Saya juga memiliki kemampuan bekerja sama dalam tim, beradaptasi dengan lingkungan baru, serta senang mempelajari hal-hal baru untuk mengembangkan keterampilan dan pengalaman di dunia kerja.</p>
+            </div>
+        </div>
+        <div class="about-right">
+            <div class="about-portrait-wrapper">
+                <img src="source/Pribadi_Profesional2.jpeg" alt="Zaqiahtunnisa Azzahra" class="about-portrait">
+            </div>
+        </div>
+    </section>
+
+    <section class="certificates" aria-labelledby="cert-heading">
+        <div class="certificates-number">03</div>
+        <h2 id="cert-heading" class="certificates-title">Sertifikat</h2>
+        
+        <div class="cert-carousel" role="region" aria-label="Daftar sertifikat">
+            <button class="cert-nav cert-nav-prev" aria-label="Sertifikat sebelumnya" id="cert-prev">&lsaquo;</button>
+            <div class="cert-track" role="list" id="cert-track">
+                <!-- Cards injected by JS -->
+            </div>
+            <button class="cert-nav cert-nav-next" aria-label="Sertifikat selanjutnya" id="cert-next">&rsaquo;</button>
+        </div>
+    </section>
+
+    <!-- Modal Detail -->
+    <div class="modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Tutup detail">&times;</button>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-description"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="certificates.js"></script>
+</body>
+</html>
