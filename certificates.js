@@ -62,6 +62,7 @@ const certificates = [
     let pageWidth = 0;
 
     const track = document.getElementById('cert-track');
+    const trackWrapper = document.querySelector('.cert-track-wrapper');
     const carousel = document.querySelector('.cert-carousel');
     const navPrev = document.getElementById('cert-prev');
     const navNext = document.getElementById('cert-next');
@@ -73,10 +74,11 @@ const certificates = [
 
     // Init
     function init() {
-        renderAllCards();
         totalPages = Math.ceil(certificates.length / cardsPerPage);
-        measurePageWidth();
-        goToPage(0, false); // posisi awal
+        renderAllCards();   // render first
+        measurePageWidth(); // then measure and apply styles
+        goToPage(0, false);
+        updateNavVisibility();
         setupEventListeners();
         setupTouchSwipe();
         setupKeyboard();
@@ -84,7 +86,8 @@ const certificates = [
         // Re-measure on resize
         window.addEventListener('resize', debounce(() => {
             measurePageWidth();
-            goToPage(currentPage, false); // reposition without animation
+            goToPage(currentPage, false);
+            updateNavVisibility();
         }, 150));
     }
 
@@ -102,7 +105,7 @@ const certificates = [
                     <img src="${cert.image}" alt="${cert.name}" loading="lazy">
                     <div class="card-overlay">
                         <h3>${cert.name}</h3>
-                        <button class="btn-detail" data-cert-id="${cert.id}" aria-label="Lihat detail ${cert.name}">Detail</button>
+                        <span class="click-hint">Klik untuk detail</span>
                     </div>
                 </article>
             `).join('');
@@ -114,29 +117,37 @@ const certificates = [
     // Hitung lebar carousel (1 halaman = lebar carousel)
     function measurePageWidth() {
         const carouselEl = document.querySelector('.cert-carousel');
-        if (!carouselEl) return;
-        pageWidth = carouselEl.offsetWidth;
-        // Set each page width explicitly
+        const wrapperEl = document.querySelector('.cert-track-wrapper');
+        if (!carouselEl || !wrapperEl) return;
+        // Carousel content width (excludes carousel's own padding)
+        const carouselStyle = getComputedStyle(carouselEl);
+        const paddingLeft = parseFloat(carouselStyle.paddingLeft) || 0;
+        const paddingRight = parseFloat(carouselStyle.paddingRight) || 0;
+        pageWidth = carouselEl.clientWidth - paddingLeft - paddingRight;
+        
+        // Set each page width explicitly via flex-basis
         document.querySelectorAll('.cert-page').forEach(page => {
-            page.style.width = `${pageWidth}px`;
+            page.style.flex = `0 0 ${pageWidth}px`;
+            page.style.maxWidth = `${pageWidth}px`;
         });
+        // Wrapper width = total pages * pageWidth (allows track to be wider than carousel)
+        wrapperEl.style.width = `${totalPages * pageWidth}px`;
+        // Track will auto-size to sum of page widths
     }
 
-    // Slide ke halaman tertentu via transform
+    // Slide ke halaman tertentu via transform (pada wrapper, bukan track)
     function goToPage(pageIndex, animate = true) {
         if (isAnimating) return;
+        if (pageIndex < 0 || pageIndex >= totalPages) return;
         isAnimating = true;
-
-        // Infinite loop
-        if (pageIndex < 0) pageIndex = totalPages - 1;
-        if (pageIndex >= totalPages) pageIndex = 0;
 
         const translateX = -pageIndex * pageWidth;
         
-        track.style.transition = animate ? 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none';
-        track.style.transform = `translateX(${translateX}px)`;
+        trackWrapper.style.transition = animate ? 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none';
+        trackWrapper.style.transform = `translateX(${translateX}px)`;
 
         currentPage = pageIndex;
+        updateNavVisibility();
 
         if (animate) {
             setTimeout(() => { isAnimating = false; }, 400);
@@ -145,10 +156,10 @@ const certificates = [
         }
     }
 
-    // Nav buttons
-    function setupNavButtons() {
-        navPrev.addEventListener('click', () => goToPage(currentPage - 1));
-        navNext.addEventListener('click', () => goToPage(currentPage + 1));
+    // Update nav button visibility
+    function updateNavVisibility() {
+        navPrev.hidden = currentPage === 0;
+        navNext.hidden = currentPage === totalPages - 1;
     }
 
     // Modal
@@ -218,11 +229,17 @@ const certificates = [
 
     // Event listeners
     function setupEventListeners() {
-        setupNavButtons();
+        // Nav buttons
+        navPrev.addEventListener('click', () => goToPage(currentPage - 1));
+        navNext.addEventListener('click', () => goToPage(currentPage + 1));
+
+        // Card click -> open modal
         track.addEventListener('click', e => {
-            const btn = e.target.closest('.btn-detail');
-            if (btn) openModal(btn.dataset.certId);
+            const card = e.target.closest('.cert-card');
+            if (card) openModal(card.dataset.certId);
         });
+
+        // Modal close
         modalClose.addEventListener('click', closeModal);
     }
 
