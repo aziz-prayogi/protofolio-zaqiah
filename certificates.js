@@ -67,7 +67,6 @@ const certificates = [
     const navPrev = document.getElementById('cert-prev');
     const navNext = document.getElementById('cert-next');
     const modal = document.getElementById('cert-modal');
-    const modalImage = document.getElementById('modal-image');
     const modalTitle = document.getElementById('modal-title');
     const modalDescription = document.getElementById('modal-description');
     const modalClose = document.querySelector('.modal-close');
@@ -167,8 +166,8 @@ const certificates = [
         const cert = certificates.find(c => c.id === certId);
         if (!cert) return;
 
-        modalImage.src = cert.image;
-        modalImage.alt = cert.name;
+        const modalViewer = document.getElementById('modal-viewer');
+        modalViewer.innerHTML = `<img src="${cert.image}" alt="${cert.name}">`;
         modalTitle.textContent = cert.name;
         modalDescription.textContent = cert.description;
 
@@ -183,6 +182,7 @@ const certificates = [
     function closeModal() {
         modal.style.display = 'none';
         document.body.style.overflow = '';
+        document.getElementById('modal-viewer').innerHTML = '';
         modal.removeEventListener('click', handleOverlayClick);
         document.removeEventListener('keydown', handleKeydown);
     }

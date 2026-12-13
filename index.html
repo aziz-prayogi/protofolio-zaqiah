@@ -18,7 +18,7 @@
         </div>
         <div class="hero-right">
             <span class="hero-number">01</span>
-            <img src="source/Pribadi_Profesional.jpeg" alt="Zaqiahtunnisa Azzahra" class="hero-portrait">
+            <img src="source/joking.jpeg" alt="Zaqiahtunnisa Azzahra" class="hero-portrait">
         </div>
     </section>
 
@@ -53,12 +53,27 @@
         </div>
     </section>
 
-    <!-- Modal Detail -->
+    <section class="documents" aria-labelledby="doc-heading">
+        <div class="documents-number">04</div>
+        <h2 id="doc-heading" class="documents-title">Dokumen</h2>
+        
+        <div class="doc-carousel" role="region" aria-label="Daftar dokumen">
+            <button class="doc-nav doc-nav-prev" aria-label="Dokumen sebelumnya" id="doc-prev" hidden>&lsaquo;</button>
+            <div class="doc-track-wrapper">
+                <div class="doc-track" role="list" id="doc-track">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+            <button class="doc-nav doc-nav-next" aria-label="Dokumen selanjutnya" id="doc-next" hidden>&rsaquo;</button>
+        </div>
+    </section>
+
+    <!-- Modal Detail (Sertifikat) -->
     <div class="modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
         <div class="modal-content">
             <button class="modal-close" aria-label="Tutup detail">&times;</button>
             <div class="modal-body">
-                <img id="modal-image" src="" alt="">
+                <div id="modal-viewer"></div>
                 <div class="modal-info">
                     <h3 id="modal-title"></h3>
                     <p id="modal-description"></p>
@@ -67,6 +82,22 @@
         </div>
     </div>
 
+    <!-- Modal Dokumen -->
+    <div class="doc-modal-overlay" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title" style="display: none;">
+        <div class="doc-modal-content">
+            <button class="doc-modal-close" aria-label="Tutup detail">&times;</button>
+            <div class="doc-modal-body">
+                <div class="doc-modal-viewer" id="doc-modal-viewer"></div>
+                <div class="doc-modal-info">
+                    <h3 id="doc-modal-title"></h3>
+                    <p id="doc-modal-description"></p>
+                    <a id="doc-modal-download" href="#" target="_blank" class="doc-modal-btn">Unduh Dokumen</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="certificates.js"></script>
+    <script src="documents.js"></script>
 </body>
 </html>
