@@ -1305,18 +1305,281 @@ body {
     }
 }
 
-/* Focus Visible for Documents */
-.doc-card:focus-visible,
-.doc-nav:focus-visible,
-.doc-modal-close:focus-visible {
-    outline: 2px solid var(--color-olive);
-    outline-offset: 3px;
+/* ==========================================================================
+   SKILLS SECTION (05)
+   ========================================================================== */
+
+.skills {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-dark) 25%, #000000 70%);
+    border: 1px solid var(--color-olive);
+    border-left: none;
+    border-right: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
 }
 
-/* Focus Visible */
-.cert-card:focus-visible,
-.cert-nav:focus-visible,
-.modal-close:focus-visible {
+.skills-number {
+    position: absolute;
+    top: clamp(1rem, 2vw, 1.5rem);
+    right: clamp(1rem, 2vw, 1.5rem);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    font-weight: 700;
+    font-stretch: condensed;
+    color: rgba(245, 240, 225, 0.15);
+    z-index: 10;
+    line-height: 1;
+}
+
+.skills-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--color-cream);
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+    max-width: 90%;
+    position: relative;
+    z-index: 2;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: start;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Accordion (Left) --- */
+.skills-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.accordion-item {
+    border: 1px solid rgba(86, 96, 45, 0.2);
+    border-radius: 12px;
+    background: rgba(5, 6, 2, 0.6);
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accordion-item:hover {
+    border-color: var(--color-olive);
+}
+
+.accordion-item.active {
+    border-color: var(--color-olive);
+    box-shadow: 0 0 24px rgba(86, 96, 45, 0.15);
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 1.5vw, 1.25rem) clamp(1.25rem, 2vw, 1.5rem);
+    background: transparent;
+    border: none;
+    color: var(--color-cream);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(0.9375rem, 1.1vw, 1.05rem);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.accordion-header:hover {
+    color: var(--color-olive-light);
+}
+
+.accordion-header:focus-visible {
     outline: 2px solid var(--color-olive);
-    outline-offset: 3px;
+    outline-offset: -2px;
+    border-radius: 12px;
+}
+
+.accordion-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-olive);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.3s ease;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 300px; /* enough for content */
+    padding-bottom: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.accordion-body {
+    padding: 0 clamp(1.25rem, 2vw, 1.5rem) clamp(1rem, 1.5vw, 1.25rem);
+    color: rgba(245, 240, 225, 0.8);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(0.875rem, 1vw, 0.9375rem);
+    line-height: 1.8;
+}
+
+/* --- Tools Panel (Right) --- */
+.skills-tools {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 2.5vw, 2rem);
+    position: sticky;
+    top: clamp(2rem, 4vw, 3rem);
+    max-height: calc(100vh - clamp(4rem, 8vw, 6rem));
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.tools-category {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.tools-category-label {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-olive-light);
+    letter-spacing: 0.01em;
+    padding-bottom: 0.375rem;
+    border-bottom: 1px solid rgba(86, 96, 45, 0.2);
+}
+
+.tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tool-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    background: var(--color-dark-lighter);
+    border: 1px solid rgba(86, 96, 45, 0.3);
+    border-radius: 8px;
+    color: var(--color-cream);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(0.75rem, 0.9vw, 0.8125rem);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tool-chip:hover {
+    border-color: var(--color-olive);
+    color: var(--color-olive-light);
+}
+
+/* Highlighted (relevant) tool */
+.tool-chip.highlighted {
+    background: linear-gradient(135deg, var(--color-olive) 0%, var(--color-olive-light) 100%);
+    border-color: var(--color-olive);
+    color: var(--color-dark);
+    box-shadow: 0 0 12px rgba(86, 96, 45, 0.4);
+    transform: scale(1.02);
+}
+
+/* Dimmed (non-relevant) tool */
+.tool-chip.dimmed {
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .accordion-content,
+    .accordion-icon,
+    .tool-chip {
+        transition: none;
+    }
+}
+
+/* ===== RESPONSIVE SKILLS ===== */
+@media (max-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: clamp(1.5rem, 3vw, 2rem);
+    }
+    
+    .skills-tools {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .skills {
+        padding: 2rem 1rem;
+    }
+    
+    .skills-title {
+        font-size: clamp(2rem, 7vw, 2.5rem);
+    }
+    
+    .accordion-header {
+        padding: 1rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+    
+    .accordion-body {
+        padding: 0 1.25rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .tools-category-label {
+        font-size: 1rem;
+    }
+    
+    .tool-chip {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .skills-number {
+        top: 1rem;
+        right: 1rem;
+        font-size: 1.25rem;
+    }
+}
+
+/* Focus Visible for Skills */
+.accordion-header:focus-visible,
+.tool-chip:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 2px;
 }
