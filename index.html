@@ -44,13 +44,15 @@
         <h2 id="cert-heading" class="certificates-title">Sertifikat</h2>
         
         <div class="cert-carousel" role="region" aria-label="Daftar sertifikat">
-            <button class="cert-nav cert-nav-prev" aria-label="Sertifikat sebelumnya" id="cert-prev" hidden>&lsaquo;</button>
             <div class="cert-track-wrapper">
                 <div class="cert-track" role="list" id="cert-track">
                     <!-- Cards injected by JS -->
                 </div>
             </div>
-            <button class="cert-nav cert-nav-next" aria-label="Sertifikat selanjutnya" id="cert-next" hidden>&rsaquo;</button>
+            <div class="cert-nav-group">
+                <button class="cert-nav cert-nav-prev" aria-label="Sertifikat sebelumnya" id="cert-prev" aria-disabled="true" disabled>&lsaquo;</button>
+                <button class="cert-nav cert-nav-next" aria-label="Sertifikat selanjutnya" id="cert-next">&rsaquo;</button>
+            </div>
         </div>
     </section>
 

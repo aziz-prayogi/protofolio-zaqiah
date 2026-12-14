@@ -3,51 +3,51 @@
 const certificates = [
     {
         id: 'cert-001',
-        name: 'Sertifikat 1',
-        image: 'source/File/Sertifikat/sertifikat_1.jpeg',
-        description: 'Deskripsi lengkap untuk sertifikat pertama. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Excel Skill Achievement – XL-Test',
+        image: 'source/File/Sertifikat/sertifikat_2.jpeg',
+        description: 'Bidang: Administrasi dan Teknologi <br> Pencapaian: Nilai 100/100. <br> Deskripsi: Berhasil menyelesaikan tes keterampilan Microsoft Excel dengan memperoleh nilai sempurna sebagai bukti kemampuan dalam mengoperasikan spreadsheet dan memahami fitur-fitur Excel'
     },
     {
         id: 'cert-002',
-        name: 'Sertifikat 2',
-        image: 'source/File/Sertifikat/sertifikat_2.jpeg',
-        description: 'Deskripsi lengkap untuk sertifikat kedua. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Skill Readiness Certificate – Employability Skills Job Ready',
+        image: 'source/File/Sertifikat/sertifikat_8.jpg',
+        description: 'Bidang: Kesiapan Kerja <br> Penyelenggara: Wadhwani Foundation <br> Tingkat: Advanced Level. <br> Deskripsi: Berhasil menyelesaikan program pengembangan keterampilan kesiapan kerja yang berfokus pada kemampuan profesional untuk memasuki dunia kerja.'
     },
     {
         id: 'cert-003',
-        name: 'Sertifikat 3',
-        image: 'source/File/Sertifikat/sertifikat_3.jpeg',
-        description: 'Deskripsi lengkap untuk sertifikat ketiga. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Microcertificate of Completion – Self-Management',
+        image: 'source/File/Sertifikat/sertifikat_7.jpg',
+        description: 'Bidang: Pengembangan Diri <br> Penyelenggara: Wadhwani Foundation <br> Tanggal: 18 November 2026. <br> Deskripsi: Berhasil menyelesaikan pembelajaran Self-Management melalui kombinasi pembelajaran daring dan tatap muka, dengan fokus pada pengembangan kemampuan mengelola diri.'
     },
     {
         id: 'cert-004',
-        name: 'Sertifikat 4',
-        image: 'source/File/Sertifikat/sertifikat_4.jpg',
-        description: 'Deskripsi lengkap untuk sertifikat keempat. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Personal Branding and LinkedIn Workshop',
+        image: 'source/File/Sertifikat/sertifikat_1.jpeg',
+        description: 'Bidang: Pengembangan Karier <br> Peran: Peserta. <br> Deskripsi: Mengikuti workshop mengenai personal branding dan pemanfaatan LinkedIn untuk membangun identitas profesional, memperkenalkan kemampuan diri, serta meningkatkan kesiapan memasuki dunia kerja.'
     },
     {
         id: 'cert-005',
-        name: 'Sertifikat 5',
-        image: 'source/File/Sertifikat/sertifikat_5.jpg',
-        description: 'Deskripsi lengkap untuk sertifikat kelima. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Ignite Bootcamp – Venture Idea Development',
+        image: 'source/File/Sertifikat/sertifikat_6.jpg',
+        description: 'Bidang: Kewirausahaan <br> Penyelenggara: Wadhwani Foundation <br> Tanggal: 19 Mei 2026. <br> Deskripsi: Mengikuti program pengembangan ide bisnis yang mencakup identifikasi peluang, pengembangan ide, pembuatan prototipe, model bisnis, dan perencanaan keuangan.'
     },
     {
         id: 'cert-006',
-        name: 'Sertifikat 6',
-        image: 'source/File/Sertifikat/sertifikat_6.jpg',
-        description: 'Deskripsi lengkap untuk sertifikat keenam. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Vibe Coding for Beginners: Create Simple Coding Project',
+        image: 'source/File/Sertifikat/sertifikat_5.jpg',
+        description: 'Bidang: Teknologi Digital <br> Penyelenggara: CV Sentra Bisnis Wikrama <br> Tanggal: 6 Juni 2026. <br> Deskripsi: Mengikuti workshop pengenalan Vibe Coding untuk pemula serta mempelajari proses pembuatan proyek coding sederhana sebagai bentuk pengembangan keterampilan teknologi digital.'
     },
     {
         id: 'cert-007',
-        name: 'Sertifikat 7',
-        image: 'source/File/Sertifikat/sertifikat_7.jpg',
-        description: 'Deskripsi lengkap untuk sertifikat ketujuh. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Certificate of Completion – Codecademy Course A (2021)',
+        image: 'source/File/Sertifikat/sertifikat_4.jpg',
+        description: 'Bidang: Pembelajaran Digital <br> Penyelenggara: Codecademy <br> Deskripsi: Berhasil menyelesaikan program pembelajaran Course A (2021) sebagai bentuk partisipasi dalam pengembangan pengetahuan dan keterampilan digital.'
     },
     {
         id: 'cert-008',
-        name: 'Sertifikat 8',
-        image: 'source/File/Sertifikat/sertifikat_8.jpg',
-        description: 'Deskripsi lengkap untuk sertifikat kedelapan. Berisi detail tentang pencapaian, kompetensi yang divalidasi, dan informasi relevan lainnya.'
+        name: 'Juara 1 Tanding Kelas B Putri Remaja Prestasi – DISPORA CUP 2025',
+        image: 'source/File/Sertifikat/sertifikat_3.jpeg',
+        description: 'Bidang: Prestasi Nonakademik <br> Cabang: Pencak Silat <br> Pencapaian: Juara 1. <br> Deskripsi: Meraih juara pertama dalam kategori tanding kelas B putri remaja prestasi pada kejuaraan pencak silat DISPORA CUP 2025. Prestasi ini menunjukkan kedisiplinan, kerja keras, sportivitas, dan kemampuan berkompetisi.'
     }
 ];
 
@@ -157,8 +157,10 @@ const certificates = [
 
     // Update nav button visibility
     function updateNavVisibility() {
-        navPrev.hidden = currentPage === 0;
-        navNext.hidden = currentPage === totalPages - 1;
+        navPrev.disabled = currentPage === 0;
+        navPrev.setAttribute('aria-disabled', currentPage === 0);
+        navNext.disabled = currentPage === totalPages - 1;
+        navNext.setAttribute('aria-disabled', currentPage === totalPages - 1);
     }
 
     // Modal
@@ -169,7 +171,7 @@ const certificates = [
         const modalViewer = document.getElementById('modal-viewer');
         modalViewer.innerHTML = `<img src="${cert.image}" alt="${cert.name}">`;
         modalTitle.textContent = cert.name;
-        modalDescription.textContent = cert.description;
+        modalDescription.innerHTML = cert.description;
 
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';

@@ -627,7 +627,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
 }
 
 .certificates-number {
@@ -650,7 +650,7 @@ body {
     font-style: italic;
     line-height: 1.15;
     color: var(--color-cream);
-    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
     letter-spacing: -0.02em;
     max-width: 90%;
     position: relative;
@@ -662,7 +662,6 @@ body {
     position: relative;
     z-index: 2;
     overflow: hidden;
-    padding: 0 3rem; /* ruang untuk nav buttons */
 }
 
 .cert-track-wrapper {
@@ -679,8 +678,8 @@ body {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
-    padding: 0 64px;
-    gap: 1.5rem;
+    padding: 0 32px;
+    gap: 1rem;
     align-content: start;
     position: relative; /* establish containing block for offsetParent */
 }
@@ -692,8 +691,8 @@ body {
     background: var(--color-dark);
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    aspect-ratio: 4 / 3;
-    flex: 0 0 calc((100% - 3rem) / 3);
+    aspect-ratio: 3 / 2;
+    flex: 0 0 calc((100% - 2rem) / 3);
 }
 
 .cert-card:hover {
@@ -750,10 +749,14 @@ body {
 }
 
 /* Navigation Buttons */
+.cert-nav-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
 .cert-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -763,7 +766,7 @@ body {
     font-size: 1.5rem;
     font-weight: 300;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
@@ -771,10 +774,10 @@ body {
     line-height: 1;
 }
 
-.cert-nav:hover:not([hidden]) {
+.cert-nav:hover:not(:disabled) {
     background: var(--color-olive);
     border-color: var(--color-olive);
-    transform: translateY(-50%) scale(1.1);
+    transform: scale(1.1);
 }
 
 .cert-nav:focus-visible {
@@ -782,16 +785,19 @@ body {
     outline-offset: 3px;
 }
 
-.cert-nav[hidden] {
-    display: none;
+.cert-nav:disabled,
+.cert-nav[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    border-color: rgba(86, 96, 45, 0.3);
+    color: rgba(245, 240, 225, 0.4);
 }
 
-.cert-nav-prev {
-    left: 0;
-}
-
-.cert-nav-next {
-    right: 0;
+.cert-nav:disabled:hover,
+.cert-nav[aria-disabled="true"]:hover {
+    transform: none;
+    background: rgba(5, 6, 2, 0.9);
 }
 
 /* Modal */
@@ -892,7 +898,7 @@ body {
 /* Responsive Certificates */
 @media (max-width: 1024px) {
     .certificates {
-        padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+        padding: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem);
         text-align: center;
     }
     
@@ -902,13 +908,13 @@ body {
         max-width: 100%;
     }
     
-    .cert-carousel {
-        padding: 0 2.5rem;
+    .cert-card {
+        flex-basis: calc((100% - 1rem) / 2);
+        min-height: 200px;
     }
     
-    .cert-card {
-        flex-basis: calc((100% - 1.5rem) / 2);
-        min-height: 220px;
+    .cert-nav-group {
+        justify-content: center;
     }
     
     .cert-nav {
@@ -920,15 +926,11 @@ body {
 
 @media (max-width: 640px) {
     .certificates {
-        padding: 2rem 1rem;
+        padding: 1.5rem 1rem;
     }
     
     .certificates-title {
         font-size: clamp(2rem, 7vw, 2.5rem);
-    }
-    
-    .cert-carousel {
-        padding: 0 2rem;
     }
     
     .cert-card {
@@ -958,6 +960,11 @@ body {
         top: 1rem;
         right: 1rem;
         font-size: 1.25rem;
+    }
+    
+    .cert-nav-group {
+        margin-top: 1rem;
+        gap: 0.5rem;
     }
     
     .cert-nav {
