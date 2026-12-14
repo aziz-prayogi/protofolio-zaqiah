@@ -5,9 +5,9 @@
     const wrapper = document.querySelector('.snap-wrapper');
     const sections = wrapper ? wrapper.querySelectorAll('section') : [];
     const indicatorBtns = document.querySelectorAll('.snap-indicator-btn');
-    const THROTTLE_MS = 300;           // increased from 150ms
-    const WHEEL_THRESHOLD = 30;        // minimum deltaY to trigger snap
-    const TOUCH_THRESHOLD = 80;        // increased from 50px
+    const THROTTLE_MS = 350;           // increased from 150ms
+    const WHEEL_THRESHOLD = 340;        // minimum deltaY to trigger snap
+    const TOUCH_THRESHOLD = 95;        // increased from 50px
 
     let lastWheelTime = 0;
     let accumulatedDelta = 0;          // accumulate small deltas
