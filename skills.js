@@ -5,13 +5,13 @@ const skillsData = {
             id: 'cs',
             title: 'Customer Service',
             description: 'Mampu berkomunikasi dengan pelanggan secara ramah dan profesional, memberikan informasi, memahami kebutuhan pelanggan, serta membantu menangani keluhan untuk menciptakan pelayanan yang baik.',
-            tools: ['Canva', 'Zoom', 'Trello', 'Google Docs', 'Google Sheets', 'Google Slides', 'Google Calendar', 'Google Meet']
+            tools: ['Canva', 'Zoom', 'Google Docs', 'Google Sheets', 'Google Slides', 'Google Calendar', 'Google Meet']
         },
         {
             id: 'eo',
             title: 'Event Organizer',
             description: 'Memiliki kemampuan dalam merencanakan kegiatan, menyusun konsep dan rundown acara, mempersiapkan kebutuhan kegiatan, serta melakukan koordinasi dengan tim agar acara berjalan lancar.',
-            tools: ['Trello', 'Monday', 'Google Docs', 'Google Sheets', 'Google Slides', 'Google Calendar', 'Google Meet', 'Canva']
+            tools: ['Google Docs', 'Google Sheets', 'Google Slides', 'Google Calendar', 'Google Meet', 'Canva']
         },
         {
             id: 'admin',
@@ -35,7 +35,7 @@ const skillsData = {
             id: 'logistics',
             title: 'Manajemen Logistik',
             description: 'Mampu melakukan pendataan persediaan, mencatat barang masuk dan keluar, memantau stok, serta menyusun laporan inventaris.',
-            tools: ['Microsoft Excel', 'Google Sheets', 'Trello']
+            tools: ['Microsoft Excel', 'Google Sheets',]
         },
         {
             id: 'office-tech',
@@ -47,7 +47,7 @@ const skillsData = {
     softwareCategories: {
         'Microsoft Office': ['Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint'],
         'Google Workspace': ['Google Docs', 'Google Sheets', 'Google Slides', 'Google Calendar', 'Google Meet'],
-        'Aplikasi Digital': ['Canva', 'Trello', 'Zoom', 'Monday', 'Google Looker Studio']
+        'Aplikasi Digital': ['Canva', 'Zoom', 'Google Looker Studio']
     }
 };
 
